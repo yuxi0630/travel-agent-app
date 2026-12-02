@@ -42,17 +42,6 @@ elsewhere 结合 DeepSeek 的需求理解、Tavily 联网搜索和高德地图�
 - **费用小计**：汇总已有活动估算与交通参考费用，区分已知金额和未知项。
 - **账户与历史**：保存个人兴趣、特殊要求和旅行行程，随时回来继续规划。
 
-## 使用流程
-
-```mermaid
-flowchart LR
-    A[描述旅行想法] --> B[确认需求]
-    B --> C[搜索与生成行程]
-    C --> D[查看行程和地图]
-    D --> E[手动编辑或对话调整]
-    E --> D
-```
-
 ## 技术栈
 
 | 部分 | 技术 |
@@ -112,34 +101,6 @@ npm run dev
 ```
 
 打开 [http://localhost:3000](http://localhost:3000)，注册账户后开始规划。
-
-<details>
-<summary>使用Docker启动数据库</summary>
-
-也可以通过项目提供的Compose配置启动PostgreSQL。以下为PowerShell示例：
-
-```powershell
-$env:POSTGRES_PASSWORD='替换为你自己的数据库密码'
-docker compose up -d postgres
-```
-
-数据库名为 `travel_agent`，用户名为 `travel`，本机端口为5432。将 `.env.local` 中的连接串配置为相同账户和密码，再执行迁移与启动命令。
-
-</details>
-
-<details>
-<summary>检查与生产运行</summary>
-
-```bash
-npx next typegen
-npm run typecheck
-npm run build
-npm start
-```
-
-生产环境需配置可访问的数据库及服务凭据，HTTPS部署设置 `COOKIE_SECURE=true`。使用反向代理时需支持SSE和长请求；多实例部署需补充统一限流。仓库提供Dockerfile用于应用镜像构建。
-
-</details>
 
 ## 使用说明
 
