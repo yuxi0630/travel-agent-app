@@ -13,12 +13,12 @@ function vendorMoney(value:unknown):number|null{
   const amount=Number(value);return Number.isFinite(amount)&&amount>=0?Math.round(amount*100)/100:null;
 }
 
-/** Upgrade only the verified AMap photo CDN; never permit mixed-content HTTP images. */
+/** Upgrade only verified AMap photo CDNs; never permit mixed-content HTTP images. */
 function safePhotoUrl(value:string):string|null {
   try{
     const url=new URL(value);
     if(url.username||url.password||url.port||[...url.searchParams.keys()].some(key=>["key","apikey","api_key","access_token"].includes(key.toLowerCase())))return null;
-    if(url.protocol==="http:"&&url.hostname==="store.is.autonavi.com")url.protocol="https:";
+    if(url.protocol==="http:"&&["store.is.autonavi.com","aos-cdn-image.amap.com"].includes(url.hostname))url.protocol="https:";
     return url.protocol==="https:"?url.href:null;
   }catch{return null;}
 }
