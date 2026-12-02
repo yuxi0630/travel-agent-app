@@ -1,0 +1,298 @@
+/* Account settings: independent profile and password cards. */
+.modal .error { background: transparent; color: #b63b35; padding: 0; border: 0; box-shadow: none; }
+.requirements-panel .requirements-field-error { display: block; margin-top: 6px; color: #b63b35; font-size: 13px; line-height: 1.5; }
+.requirements-panel input[aria-invalid="true"] { border-color: #b63b35; }
+.auth-password-field { display: block; position: relative; margin-top: 9px; }
+.auth-password-field input { margin-top: 0; padding-right: 52px; }
+.modal .password-toggle { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 0; background: transparent; color: #70809a; border-radius: 7px; }
+.modal .password-toggle:hover,.modal .password-toggle:focus,.modal .password-toggle:active { background: transparent; color: #183c68; box-shadow: none; }
+.profile-grid {
+  grid-template-columns: minmax(300px,1fr) minmax(0,1.5fr);
+  align-items: start;
+}
+
+.profile-column {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.profile-grid .profile-card {
+  padding: 24px;
+}
+
+.profile-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.profile-header .profile-avatar {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  margin: 0;
+  font-size: 18px;
+}
+
+.profile-grid .profile-header h2 {
+  font-size: 17px;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.profile-card .profile-details-form {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.profile-details-form label {
+  margin: 0;
+  font-size: 13px;
+}
+
+.profile-details-form input {
+  display: block;
+  margin-top: 8px;
+  height: 44px;
+  min-height: 44px;
+}
+
+.profile-details-form input[readonly] {
+  background: #f5f7fb;
+  color: #73809a;
+  border-color: #e5eaf2;
+  cursor: default;
+}
+
+.profile-card .profile-details-form>button {
+  align-self: flex-end;
+  margin: 2px 0 0;
+  padding: 9px 16px;
+  font-size: 13px;
+}
+
+.profile-grid .security-card {
+  padding: 20px 24px;
+}
+
+.security-card .password-settings {
+  margin: 0;
+}
+
+.security-card .password-settings>summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  list-style: none;
+  font-size: 14px;
+  font-weight: 500;
+  color: #263d60;
+}
+
+.security-card .password-settings>summary::-webkit-details-marker {
+  display: none;
+}
+
+.password-summary-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.password-summary-label svg {
+  color: #6b82a5;
+}
+
+.password-chevron {
+  color: #8a99b0;
+  transition: transform .15s;
+  flex-shrink: 0;
+}
+
+.password-settings[open] .password-chevron {
+  transform: rotate(90deg);
+}
+
+.security-card .password-settings form {
+  margin-top: 22px;
+}
+
+.security-card .password-settings fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.security-card .password-settings label {
+  margin: 0;
+  font-size: 13px;
+}
+
+.security-card .password-settings input {
+  display: block;
+  margin-top: 8px;
+  min-height: 44px;
+  height: 44px;
+}
+
+.security-card .password-settings small {
+  margin: -6px 0 0;
+  line-height: 1.6;
+  font-size: 11px;
+}
+
+.security-card .password-settings button {
+  align-self: flex-end;
+  font-size: 13px;
+  padding: 9px 16px;
+  margin: 0;
+}
+
+@media (max-width:700px) {
+  .profile-grid {
+    grid-template-columns: minmax(0,1fr);
+  }
+
+  .profile-grid .profile-card,.profile-grid .security-card {
+    padding: 22px;
+  }
+
+  .profile-column {
+    gap: 14px;
+  }
+
+}
+
+.requirements-panel .confirmation {
+  padding-top: 12px;
+}
+
+.requirements-panel .confirmation {
+  border-top: 0;
+  background: #edf2fa;
+  border-radius: 10px;
+  padding: 18px 20px;
+  margin-top: 24px;
+}
+
+.requirements-panel .confirmation>h3 {
+  margin-top: 0;
+}
+
+.custom-interest {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 420px;
+  margin-top: 14px;
+}
+
+.custom-interest input {
+  min-width: 0;
+  height: 40px;
+  min-height: 40px;
+  margin: 0;
+  font-size: 13px;
+}
+
+.custom-interest button {
+  flex-shrink: 0;
+  height: 40px;
+  padding: 8px 16px;
+  font-size: 13px;
+}
+
+.interest-error {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: #a33f2a;
+}
+
+.save-preferences {
+  display: block;
+  margin-left: auto;
+  margin-top: 18px;
+}
+
+.profile-page {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.profile-page .profile-grid {
+  width: 100%;
+  max-width: none;
+}
+
+.chat-header {
+  border-bottom: 0;
+}
+
+.chat-panel .chat-composer {
+  border-top: 0;
+}
+
+.chat-panel .chat-close,.chat-panel .chat-close:hover,.chat-panel .chat-close:focus {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  color: #70809a;
+}
+
+.chat-panel .chat-close:hover {
+  color: #193b72;
+}
+
+.chat-welcome {
+  padding: 8px 0;
+  color: #70809a;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.chat-welcome p {
+  margin: 0 0 8px;
+}
+
+.chat-panel .chat-composer {
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+.modal-backdrop {
+  background: rgba(0,0,0,.42);
+}
+
+.requirements-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.requirements-heading .preferences-action-row {
+  margin: 0;
+  min-height: 0;
+  flex-shrink: 0;
+}
+
+.profile-page .profile-grid textarea {
+  display: block;
+  margin-top: 8px;
+}
+
+
+.chat-header-actions,.chat-message-heading{display:flex;align-items:center;gap:8px}
+.chat-message-heading{justify-content:space-between}
+.chat-panel .chat-delete{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:32px;height:32px;padding:0;background:transparent;border:0;border-radius:6px;color:#70809a;box-shadow:none}
+.chat-panel .chat-delete:hover:not(:disabled){color:#b63b35;background:transparent}
+.chat-panel .chat-delete:disabled{opacity:.4;cursor:not-allowed}

@@ -1,0 +1,545 @@
+/* Photo backdrop and frosted glass search surface. */
+.home-shell {
+  position: relative;
+  isolation: isolate;
+}
+
+.home-shell:before {
+  content: "";
+  position: fixed;
+  inset: 64px 0 0;
+  background: none center center/cover no-repeat;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.home-input {
+  border: 1px solid rgba(255,255,255,.65);
+  backdrop-filter: blur(22px) saturate(125%);
+  -webkit-backdrop-filter: blur(22px) saturate(125%);
+}
+
+.home-input textarea {
+  background: transparent;
+}
+
+.home-input textarea::placeholder {
+  opacity: 1;
+}
+
+.home-input .start-journey {
+  box-shadow: 0 2px 8px rgba(18,30,45,.12);
+}
+
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+  .home-input {
+    background: rgba(255,255,255,.85);
+  }
+
+}
+
+@media (max-width:700px) {
+  .home-shell:before {
+    top: 102px;
+    background-position: 60% center;
+  }
+
+}
+
+/* Elsewhere home identity. */
+.site-header .brand {
+  font-family: Georgia,"Times New Roman",serif;
+  font-size: 26px;
+  letter-spacing: -.7px;
+  font-weight: 600;
+}
+
+.home-shell:before {
+  background-image: url('/home-elsewhere.jpg');
+  background-position: center 55%;
+}
+
+.home-planner {
+  height: auto;
+  min-height: calc(100svh - 64px);
+  flex-direction: column;
+  justify-content: center;
+  gap: 38px;
+  padding: 40px 0 64px;
+}
+
+.home-heading {
+  text-align: center;
+  color: #fff;
+}
+
+.home-heading h1 {
+  font-family: Georgia,"Times New Roman",serif;
+  font-size: clamp(56px,7vw,96px);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -3px;
+  margin: 0 0 24px;
+}
+
+.home-tagline {
+  font-size: clamp(19px,2vw,25px);
+  font-weight: 400;
+  letter-spacing: 4px;
+  line-height: 1.6;
+  margin: 0 0 10px;
+}
+
+.home-tagline-en {
+  letter-spacing: .5px;
+  line-height: 1.7;
+  margin: 0;
+  color: rgba(255,255,255,.85);
+}
+
+.home-input {
+  width: min(680px,100%);
+  flex-shrink: 0;
+}
+
+@media (max-width:700px) {
+  .site-header .brand {
+    font-size: 24px;
+  }
+
+  .home-shell:before {
+    background-position: 52% center;
+  }
+
+  .home-planner {
+    min-height: calc(100svh - 102px);
+    gap: 30px;
+    padding: 40px 0 60px;
+  }
+
+  .home-heading h1 {
+    font-size: 60px;
+    letter-spacing: -2px;
+    margin-bottom: 20px;
+  }
+
+  .home-tagline {
+    font-size: 19px;
+    letter-spacing: 2px;
+  }
+
+  .home-tagline-en {
+    font-size: 12px;
+    letter-spacing: .2px;
+  }
+
+}
+
+@media (max-height:550px) and (min-width:701px) {
+  .home-planner {
+    gap: 20px;
+    padding: 28px 0;
+  }
+
+  .home-heading h1 {
+    font-size: 54px;
+    margin-bottom: 12px;
+  }
+
+  .home-tagline {
+    font-size: 18px;
+  }
+
+  .home-tagline-en {
+    font-size: 12px;
+  }
+
+}
+
+/* Elsewhere navy palette: dark navigation, light reading surfaces. */
+:root {
+  --ink: #182b49;
+  --muted: #70809a;
+  --green: #193b72;
+  --line: #dfe6f0;
+  --navy: #101f3c;
+  --navy-hover: #244b84;
+  --blue-wash: #edf2fa;
+}
+
+body {
+  background: #f3f6fb;
+  color: var(--ink);
+}
+
+.site-header,.home-shell .site-header {
+  background: var(--navy);
+  color: #f4f7fd;
+  border-bottom: 1px solid #ffffff12;
+}
+
+.site-header .brand {
+  color: #fff;
+}
+
+.site-header nav button:hover,.home-shell .site-header nav button:hover {
+  background: #ffffff0d;
+  color: #fff;
+}
+
+.site-header nav button.active,.home-shell .site-header nav button.active {
+  background: #263c62;
+  color: #fff;
+}
+
+.site-header .toolbar>button:not(.secondary),.home-shell .site-header .toolbar>button:not(.secondary) {
+  background: #eaf0fc;
+  color: #172e54;
+  border: 1px solid #ffffff35;
+}
+
+.site-header .toolbar .secondary,.home-shell .site-header .toolbar .secondary {
+  background: transparent;
+  color: #d5def0;
+  border: 1px solid #ffffff28;
+}
+
+.site-header .toolbar button:hover {
+  filter: brightness(1.08);
+}
+
+button {
+  background: var(--green);
+}
+
+button:hover {
+  background: var(--navy-hover);
+}
+
+.secondary {
+  background: #fff;
+  color: #284773;
+  border-color: #d8e1ef;
+}
+
+.secondary:hover {
+  background: var(--blue-wash);
+}
+
+label {
+  color: #344864;
+}
+
+input,textarea,select {
+  border-color: #d8e1ef;
+  color: var(--ink);
+}
+
+input:focus,textarea:focus,select:focus {
+  border-color: #6f90c0;
+}
+
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible {
+  outline: 2px solid #779bd4;
+  outline-offset: 3px;
+}
+
+.panel {
+  border-color: var(--line);
+}
+
+.tags button {
+  background: #f4f7fc;
+  border-color: #dfe6f0;
+  color: #60718e;
+}
+
+.tags button:hover,.tags .selected {
+  background: #e6edf9;
+  border-color: #9aafd0;
+  color: #193b72;
+}
+
+.profile-avatar,.stop-number {
+  background: #e8eef9;
+  color: #193b72;
+}
+
+.text-link,.sources a {
+  color: #234d8a;
+}
+
+.route-leg {
+  background: #eff3fa;
+  border-left-color: #8ea6cc;
+}
+
+.map-pane,.map-overlay {
+  background: #edf2f9;
+}
+
+.map-controls button {
+  background: #fff;
+  color: #193b72;
+  border-color: var(--line);
+}
+
+.interactive-map-marker {
+  background: #193b72;
+}
+
+.chat-launcher {
+  background: #193b72;
+  box-shadow: 0 5px 22px #101f3c26;
+}
+
+.chat-message {
+  background: #f1f4fa;
+}
+
+.chat-message.user {
+  background: #e8effb;
+}
+
+.proposal,.place-options {
+  background: #f2f6fc;
+  border-color: #cddbef;
+}
+
+.place-candidate {
+  border-color: #dce5f3;
+}
+
+.place-candidate p {
+  color: var(--muted);
+}
+
+.notice {
+  background: #eaf0fb;
+  color: #234777;
+}
+
+.trip-cover {
+  background: #e5ecf8;
+}
+
+.trip-cover-empty {
+  background: linear-gradient(135deg,#e8eef9,#d4e0f3);
+  color: #526e99;
+}
+
+.trip-cover-empty small {
+  color: #6d82a2;
+}
+
+.trip-status.upcoming {
+  color: #214a85;
+}
+
+.trip-status.ongoing {
+  background: #193b72;
+  color: #fff;
+  border-color: #ffffff55;
+}
+
+.home-heading {
+  text-shadow: 0 2px 24px #07122760;
+}
+
+.home-input {
+  background: rgba(19,39,76,.35);
+  border-color: rgba(223,235,255,.5);
+  box-shadow: 0 12px 40px #08152a33,inset 0 1px 0 #ffffff24;
+}
+
+.home-input textarea {
+  color: #fff;
+}
+
+.home-input textarea::placeholder {
+  color: #e0e8f7;
+}
+
+.home-input .start-journey {
+  background: #193b72;
+  border: 1px solid #ffffff20;
+}
+
+.home-input .start-journey:hover {
+  background: #244b84;
+}
+
+.home-input:focus-within {
+  border-color: #e0eaff;
+  box-shadow: 0 12px 40px #08152a33,0 0 0 3px #a6c5ff26;
+}
+
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+  .home-input {
+    background: rgba(16,31,60,.9);
+  }
+
+}
+
+@media print {
+  body {
+    background: #fff;
+    color: #182b49;
+  }
+
+}
+
+/* Plain navigation labels and white account controls. */
+.site-header nav button,.site-header nav button:hover,.site-header nav button.active,.home-shell .site-header nav button,.home-shell .site-header nav button:hover,.home-shell .site-header nav button.active {
+  background: transparent;
+}
+
+.site-header nav button,.home-shell .site-header nav button {
+  color: #c2cce0;
+  font-weight: 400;
+}
+
+.site-header nav button:hover,.site-header nav button.active,.home-shell .site-header nav button:hover,.home-shell .site-header nav button.active {
+  color: #fff;
+}
+
+.site-header nav button.active,.home-shell .site-header nav button.active {
+  font-weight: 600;
+}
+
+.site-header .toolbar>button,.site-header .toolbar>button.secondary,.site-header .toolbar>button:not(.secondary),.home-shell .site-header .toolbar>button,.home-shell .site-header .toolbar>button.secondary,.home-shell .site-header .toolbar>button:not(.secondary) {
+  background: #fff;
+  color: #193b72;
+  border: 1px solid #fff;
+}
+
+.site-header .toolbar>button:hover,.home-shell .site-header .toolbar>button:hover {
+  background: #f0f4fc;
+  border-color: #f0f4fc;
+  filter: none;
+}
+
+.site-header .toolbar>button.account-avatar,.home-shell .site-header .toolbar>button.account-avatar {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  padding: 0;
+  border-radius: 50%;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.site-header .toolbar>button.logout-button,.site-header .toolbar>button.logout-button:hover,.home-shell .site-header .toolbar>button.logout-button,.home-shell .site-header .toolbar>button.logout-button:hover {
+  background: transparent;
+  border-color: transparent;
+  color: #c2cce0;
+  box-shadow: none;
+  filter: none;
+}
+
+.site-header .toolbar>button.logout-button:hover,.home-shell .site-header .toolbar>button.logout-button:hover {
+  color: #fff;
+}
+
+.requirements-panel .confirm-row {
+  border-top: 0;
+}
+
+/* Align transport preference with the other basic fields. */
+.requirements-panel .transport-field {
+  grid-column: auto;
+}
+
+.requirements-panel .transport-field select {
+  height: 46px;
+  min-height: 46px;
+  margin-top: 7px;
+  padding: 10px 12px;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* Homepage composer: clean inner field and white send control. */
+.home-input textarea,.home-input textarea:focus,.home-input textarea:focus-visible {
+  border: 0;
+  outline: none;
+  box-shadow: none;
+  background: transparent;
+}
+
+.home-input .start-journey,.home-input .start-journey:hover {
+  background: #fff;
+  color: #193b72;
+  border: 1px solid #fff;
+  box-shadow: 0 2px 8px #08152a1a;
+}
+
+/* Four travel cards per row on desktop. */
+.history-grid {
+  grid-template-columns: repeat(4,minmax(0,1fr));
+}
+
+.trip-card {
+  min-width: 0;
+}
+
+.trip-body h2,.trip-date,.trip-attribution {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width:1100px) {
+  .history-grid {
+    grid-template-columns: repeat(3,minmax(0,1fr));
+  }
+
+}
+
+@media (max-width:850px) {
+  .history-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+
+}
+
+@media (max-width:540px) {
+  .history-grid {
+    grid-template-columns: minmax(0,1fr);
+  }
+
+}
+
+/* Form focus uses a single border rather than an extra outer ring. */
+input:focus,input:focus-visible,textarea:focus,textarea:focus-visible,select:focus,select:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+/* Keep navigation available while the page scrolls. */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 15;
+}
+
+.map-pane {
+  top: 84px;
+}
+
+.stop-card {
+  scroll-margin-top: 90px;
+}
+
+@media (max-width:700px) {
+  .map-pane {
+    position: static;
+  }
+
+  .stop-card {
+    scroll-margin-top: 126px;
+  }
+
+}
